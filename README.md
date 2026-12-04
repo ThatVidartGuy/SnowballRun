@@ -5,4 +5,5 @@ A simple 2D game where you play as a snowball and dodge obstacles to get the hig
 
 ## Download
 [Download SnowballRun](https://github.com/ThatVidartGuy/SnowballRun/releases/tag/Release)
+
 [SnowballRun Itch.io page](https://thatvidartguy.itch.io/snowballrun)
