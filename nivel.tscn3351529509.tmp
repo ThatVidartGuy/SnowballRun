@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bstmycqg4a1ej"]
+
+[ext_resource type="PackedScene" uid="uid://beq5vbr6llol7" path="res://SnowBall/snowball.tscn" id="1_wrbek"]
+[ext_resource type="PackedScene" uid="uid://bm5orr85ns4o6" path="res://floor.tscn" id="3_7gdj4"]
+[ext_resource type="PackedScene" uid="uid://bid5m5jcte1ji" path="res://obstaculos/roca/roca.tscn" id="3_j87l1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8iia"]
+
+[node name="Nivel" type="Node2D" unique_id=353953684]
+
+[node name="Floor" parent="." unique_id=838438718 instance=ExtResource("3_7gdj4")]
+modulate = Color(0.7539839, 0.75398386, 0.75398386, 1)
+position = Vector2(-43, 1291)
+scale = Vector2(21.59, 21.59)
+
+[node name="Snowball" parent="." unique_id=190918644 instance=ExtResource("1_wrbek")]
+position = Vector2(436, 758)
+
+[node name="Pared" type="StaticBody2D" parent="." unique_id=1489600901]
+position = Vector2(-49, 740)
+scale = Vector2(5.128082, 10.494298)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pared" unique_id=1250641860]
+shape = SubResource("RectangleShape2D_r8iia")
+
+[node name="Pared2" type="StaticBody2D" parent="." unique_id=1228977315]
+position = Vector2(913.99994, 752)
+scale = Vector2(5.128082, 10.494298)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pared2" unique_id=1971107656]
+shape = SubResource("RectangleShape2D_r8iia")
+
+[node name="Obstaculo1" parent="." unique_id=1373548747 instance=ExtResource("3_j87l1")]
+position = Vector2(779, 58)
+
+[node name="Obstaculo2" parent="." unique_id=1588899624 instance=ExtResource("3_j87l1")]
+position = Vector2(433.00003, -238)
+
+[node name="Obstaculo3" parent="." unique_id=1216123586 instance=ExtResource("3_j87l1")]
+position = Vector2(769, -579)

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://3e27lnopn4q6"]
+
+[ext_resource type="Script" uid="uid://boil5h0r3fosm" path="res://obstaculos/arbol/arboles.gd" id="1_538hy"]
+[ext_resource type="Texture2D" uid="uid://daunbcy7hb274" path="res://obstaculos/arbol/Arboles.png" id="1_yyp63"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tjxc"]
+size = Vector2(20, 2.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8iia"]
+size = Vector2(330.2917, 25.791668)
+
+[node name="Arboles" type="CharacterBody2D" unique_id=1687847052]
+scale = Vector2(4, 4)
+script = ExtResource("1_538hy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326991977]
+position = Vector2(-72, -11.625)
+shape = SubResource("RectangleShape2D_6tjxc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=108142319]
+position = Vector2(-369.33334, -12)
+
+[node name="Arboles2" type="Sprite2D" parent="Area2D" unique_id=1365342710]
+modulate = Color(0, 0, 0, 0.20784314)
+position = Vector2(149.83334, 59.75)
+scale = Vector2(3, 3)
+texture = ExtResource("1_yyp63")
+flip_h = true
+flip_v = true
+
+[node name="Arboles" type="Sprite2D" parent="Area2D" unique_id=539452856]
+position = Vector2(170.99997, -36)
+scale = Vector2(3, 3)
+texture = ExtResource("1_yyp63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=223213582]
+position = Vector2(158.29167, -8.208334)
+shape = SubResource("RectangleShape2D_r8iia")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1470451502]
+position = Vector2(51.5, -12)
+
+[node name="Arboles2" type="Sprite2D" parent="Area2D2" unique_id=1680178047]
+modulate = Color(0, 0, 0, 0.20784314)
+position = Vector2(171.08334, 59.5)
+scale = Vector2(3, 3)
+texture = ExtResource("1_yyp63")
+flip_v = true
+
+[node name="Arboles" type="Sprite2D" parent="Area2D2" unique_id=902745867]
+position = Vector2(170.99997, -36)
+scale = Vector2(3, 3)
+texture = ExtResource("1_yyp63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=2084444939]
+position = Vector2(163.14584, -7.395834)
+shape = SubResource("RectangleShape2D_r8iia")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_obstacle_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_obstacle_body_entered"]

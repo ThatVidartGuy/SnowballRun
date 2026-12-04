@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://beq5vbr6llol7"]
+
+[ext_resource type="Script" uid="uid://rgn45qyr5smb" path="res://SnowBall/snowball.gd" id="1_avu8m"]
+[ext_resource type="Texture2D" uid="uid://csv77keriqcw2" path="res://SnowBall/Bola.png" id="1_hem55"]
+[ext_resource type="Texture2D" uid="uid://cp3b4la5gdh8h" path="res://SnowBall/Particula.png" id="3_0k1nr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avu8m"]
+atlas = ExtResource("1_hem55")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k1nr"]
+atlas = ExtResource("1_hem55")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lhol"]
+atlas = ExtResource("1_hem55")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orp32"]
+atlas = ExtResource("1_hem55")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvx2n"]
+atlas = ExtResource("1_hem55")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1dok"]
+atlas = ExtResource("1_hem55")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83bq7"]
+atlas = ExtResource("1_hem55")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0qpb"]
+atlas = ExtResource("1_hem55")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16xd5"]
+atlas = ExtResource("1_hem55")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa1su"]
+atlas = ExtResource("1_hem55")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noks6"]
+atlas = ExtResource("1_hem55")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i58e"]
+atlas = ExtResource("1_hem55")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqp2e"]
+atlas = ExtResource("1_hem55")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x6i2"]
+atlas = ExtResource("1_hem55")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_avu8m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avu8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0k1nr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lhol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orp32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvx2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1dok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83bq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0qpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16xd5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa1su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noks6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i58e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqp2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x6i2")
+}],
+"loop": 1,
+"name": &"Rodar",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0k1nr"]
+radius = 35.057095
+
+[sub_resource type="Curve" id="Curve_6tjxc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5232558, 0.6666667), -4.1045427, -4.1045427, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="Snowball" type="CharacterBody2D" unique_id=190918644]
+script = ExtResource("1_avu8m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=659729980]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_avu8m")
+animation = &"Rodar"
+speed_scale = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1695906760]
+shape = SubResource("CircleShape2D_0k1nr")
+
+[node name="Nieve" type="CPUParticles2D" parent="." unique_id=347990848]
+position = Vector2(0, 31)
+rotation = 1.5707964
+amount = 30
+texture = ExtResource("3_0k1nr")
+emission_shape = 3
+emission_rect_extents = Vector2(1, 14.49)
+spread = 40.4
+gravity = Vector2(0, 0)
+initial_velocity_min = 63.9
+initial_velocity_max = 89.83
+angular_velocity_min = -224.0
+angular_velocity_max = 584.53
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_6tjxc")

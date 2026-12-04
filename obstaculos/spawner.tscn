@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ds5e0t5sxloqn"]
+
+[ext_resource type="Script" uid="uid://djtlusxt4moss" path="res://obstaculos/spawner.gd" id="1_oy0ei"]
+[ext_resource type="PackedScene" uid="uid://bid5m5jcte1ji" path="res://obstaculos/roca/roca.tscn" id="2_5qckt"]
+[ext_resource type="PackedScene" uid="uid://3e27lnopn4q6" path="res://obstaculos/arbol/arboles.tscn" id="3_4cu17"]
+
+[node name="Spawner" type="Node2D" unique_id=1767086896]
+script = ExtResource("1_oy0ei")
+roca = ExtResource("2_5qckt")
+arbol = ExtResource("3_4cu17")
+
+[node name="Timer" type="Timer" parent="." unique_id=1826230385]
+wait_time = 1.5
+
+[connection signal="timeout" from="Timer" to="." method="spawn_rock"]

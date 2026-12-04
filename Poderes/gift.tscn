@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://boikdbphvjydw"]
+
+[ext_resource type="Script" uid="uid://86pp8aqir122" path="res://Poderes/gift.gd" id="1_fbdj2"]
+[ext_resource type="Texture2D" uid="uid://bewmup6vgioor" path="res://Poderes/Regalo.png" id="1_fo4gf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tjxc"]
+size = Vector2(24, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65lxk"]
+size = Vector2(211, 207)
+
+[node name="Gift" type="CharacterBody2D" unique_id=1404277894]
+script = ExtResource("1_fbdj2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604674559]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_6tjxc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=501323746]
+
+[node name="Regalo" type="Sprite2D" parent="Area2D" unique_id=578193964]
+scale = Vector2(9.018749, 9.018749)
+texture = ExtResource("1_fo4gf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=49150855]
+position = Vector2(-0.5, -2.5)
+shape = SubResource("RectangleShape2D_65lxk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_body_entered"]

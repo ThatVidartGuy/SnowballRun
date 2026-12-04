@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bstmycqg4a1ej"]
+
+[ext_resource type="PackedScene" uid="uid://beq5vbr6llol7" path="res://SnowBall/snowball.tscn" id="1_wrbek"]
+[ext_resource type="PackedScene" uid="uid://bid5m5jcte1ji" path="res://obstaculos/obstaculo1.tscn" id="2_h06de"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8iia"]
+
+[node name="Nivel" type="Node2D" unique_id=353953684]
+
+[node name="Obstaculo1" parent="." unique_id=1373548747 instance=ExtResource("2_h06de")]
+position = Vector2(713, 123)
+
+[node name="Obstaculo2" parent="." unique_id=654356368 instance=ExtResource("2_h06de")]
+position = Vector2(193, -167)
+
+[node name="Obstaculo3" parent="." unique_id=1694887950 instance=ExtResource("2_h06de")]
+position = Vector2(446, -511)
+
+[node name="Obstaculo4" parent="." unique_id=100092810 instance=ExtResource("2_h06de")]
+position = Vector2(421, 337)
+
+[node name="Snowball" parent="." unique_id=190918644 instance=ExtResource("1_wrbek")]
+position = Vector2(436, 758)
+
+[node name="Pared" type="StaticBody2D" parent="." unique_id=1489600901]
+position = Vector2(0, 744)
+scale = Vector2(5.128082, 10.494298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pared" unique_id=1250641860]
+shape = SubResource("RectangleShape2D_r8iia")

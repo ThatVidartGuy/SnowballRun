@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bid5m5jcte1ji"]
+
+[ext_resource type="Script" uid="uid://bhwcwsjj8ok3j" path="res://obstaculos/roca/roca.gd" id="1_2h1rf"]
+[ext_resource type="Texture2D" uid="uid://bofr5pqxl4cdc" path="res://obstaculos/roca/Rocas1.png" id="2_kd0yr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tjxc"]
+radius = 19.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gdj4"]
+size = Vector2(54.205612, 46.728973)
+
+[node name="Roca" type="CharacterBody2D" unique_id=1373548747]
+scale = Vector2(1.605, 1.605)
+script = ExtResource("1_2h1rf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404505237]
+position = Vector2(-0.25, 0)
+shape = SubResource("CircleShape2D_6tjxc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1677528593]
+
+[node name="Shadow" type="Sprite2D" parent="Area2D" unique_id=225195955]
+modulate = Color(0, 0, 0, 0.20784314)
+position = Vector2(8.722743, 44.85981)
+rotation = -0.32326272
+scale = Vector2(5.785, 5.785)
+texture = ExtResource("2_kd0yr")
+flip_v = true
+hframes = 2
+vframes = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=234884019]
+scale = Vector2(5.785, 5.785)
+texture = ExtResource("2_kd0yr")
+hframes = 2
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1540551947]
+position = Vector2(1.5576321, 11.526479)
+shape = SubResource("RectangleShape2D_7gdj4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_obstacle_body_entered"]

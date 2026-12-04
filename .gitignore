@@ -1,0 +1,10 @@
+.godot/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.exe
+*.pck
+export/
+Snowball Run/
+SnowballRun Android/

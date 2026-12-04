@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bm5orr85ns4o6"]
+
+[ext_resource type="Script" uid="uid://bcrcmangkapkf" path="res://floor.gd" id="1_oj3tl"]
+[ext_resource type="Texture2D" uid="uid://b483bnrjfofl1" path="res://Fondo.png" id="2_cgngl"]
+
+[sub_resource type="Animation" id="Animation_wd3ws"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -64)]
+}
+
+[sub_resource type="Animation" id="Animation_qn07e"]
+resource_name = "scroll"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -448), Vector2(0, -320)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dgmes"]
+_data = {
+&"RESET": SubResource("Animation_wd3ws"),
+&"scroll": SubResource("Animation_qn07e")
+}
+
+[node name="Floor" type="Node2D" unique_id=838438718]
+script = ExtResource("1_oj3tl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1556950176]
+libraries/ = SubResource("AnimationLibrary_dgmes")
+autoplay = &"scroll"
+speed_scale = 0.35
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1443703997]
+texture_repeat = 2
+position = Vector2(0, -64)
+texture = ExtResource("2_cgngl")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 500)
